@@ -7,7 +7,7 @@ requires ``zstd`` on PATH to decompress ``data/datasets.jsonl.zst``.
 Examples:
     python3 quickstart.py                # decompress main dataset and print summary
     python3 quickstart.py --extension    # also decompress the 193-instance extension set
-    python3 quickstart.py --experiments  # download & verify raw trajectories (2.10 GB)
+    python3 quickstart.py --experiments  # download & verify raw trajectories (1.95 GiB)
     python3 quickstart.py --check        # verify SHA-256 of any downloaded archives
 """
 from __future__ import annotations
@@ -29,8 +29,8 @@ ARCHIVES = {
     "experiments": {
         "path": DATA / "experiments.tar.zst",
         "sha256": DATA / "experiments.tar.zst.sha256",
-        "url": "https://pub-85105a074bbe42a1a7391dc65f34f814.r2.dev/experiments.tar.zst",
-        "label": "raw trajectories & verification logs (2.10 GB)",
+        "url": "https://github.com/pippaye/tui-bench/releases/download/v1.0.0/experiments.tar.zst",
+        "label": "raw trajectories & verification logs (1.95 GiB)",
     },
 }
 

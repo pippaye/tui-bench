@@ -3,7 +3,8 @@
 </h1>
 
 <p align="center">
-  <a href="#citation"><img height="24" src="https://img.shields.io/badge/ICSE-2027-2563eb?style=for-the-badge&amp;labelColor=1e293b" alt="ICSE 2027"></a>
+  <a href="https://github.com/pippaye/tui-bench/releases/tag/v1.0.0"><img height="24" src="https://img.shields.io/github/v/release/pippaye/tui-bench?logo=github&amp;logoColor=white&amp;color=2563eb&amp;style=for-the-badge&amp;labelColor=1e293b" alt="Latest release"></a>
+  <a href="#citation"><img height="24" src="https://img.shields.io/badge/ICSE-2027-0284c7?style=for-the-badge&amp;labelColor=1e293b" alt="ICSE 2027"></a>
   <a href="#repositories"><img height="24" src="https://img.shields.io/badge/Main%20Set-110%20instances-0f766e?style=for-the-badge&amp;labelColor=1e293b" alt="110 main instances"></a>
   <a href="data/"><img height="24" src="https://img.shields.io/badge/Ext%20Set-193%20instances-475569?style=for-the-badge&amp;labelColor=1e293b" alt="193 extension instances"></a>
   <a href="#quick-start"><img height="24" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&amp;logoColor=FFD43B&amp;style=for-the-badge&amp;labelColor=1e293b" alt="Python 3.10+"></a>
@@ -68,7 +69,7 @@ python3 evaluate.py --oracle -n 1 -w 1 --image-prefix localhost/swe-tui-bench
 | Resource | Location / Command | Notes |
 | --- | --- | --- |
 | Prebuilt container images (110 tags) | `ghcr.io/pippaye/tui-bench:<instance_id>` | Pulled on demand via Docker/Podman |
-| Raw trajectories & logs (`experiments.tar.zst`) | `python3 quickstart.py --experiments` | 2.10 GB, [`data/experiments.tar.zst.sha256`](data/experiments.tar.zst.sha256) |
+| Raw trajectories & logs (`experiments.tar.zst`) | `python3 quickstart.py --experiments` | 1.95 GiB, [Release v1.0.0](https://github.com/pippaye/tui-bench/releases/tag/v1.0.0), [`sha256`](data/experiments.tar.zst.sha256) |
 
 ## Leaderboard
 
