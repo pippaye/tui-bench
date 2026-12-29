@@ -1,0 +1,28 @@
+TUIBench Dataset License (Research and Academic Use)
+
+Copyright (c) 2026 TUIBench Authors
+
+Permission is granted to use, copy, modify, and redistribute the original
+benchmark metadata, taxonomy annotations, codebooks, audit tables, and
+documentation created by the TUIBench Authors for research, academic, and
+educational purposes, provided that:
+
+1. You credit the TUIBench Authors and cite the ICSE 2027 paper:
+   "TUIBench: A Reproducible Benchmark for Textual User Interface Issue
+   Resolution" (Fulun Ye, Jiongchi Yu, Kai Huang, Xiao Peng, Haoran Wang,
+   Zhaoxuan Li, Zhipeng Liu, and Ziming Zhao).
+2. You include a link to this repository and retain this license notice with
+   every copy or substantial portion of the dataset.
+
+Third-party content included in this benchmark—such as issue reports, pull
+request metadata, source patches, and test suites collected from upstream
+open-source GitHub repositories—remains the property of its respective
+authors and is governed by the corresponding upstream licenses. See NOTICE
+for details.
+
+Original scripts, verification tooling, and harness adaptations in this
+repository are licensed separately under the MIT License (see LICENSE-CODE).
+
+THE DATASET IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.

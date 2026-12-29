@@ -1,0 +1,17 @@
+config,outcome,attempts,median_total_tokens_k,mean_total_tokens_k,median_steps,mean_steps,median_context_tokens_k,mean_context_tokens_k
+miniswe/claude-opus-4-8,resolved,108,576.1,845.3,28.0,30,30.8,35.2
+miniswe/claude-opus-4-8,unresolved,222,1612.0,2432.4,48.0,52.3,57.1,86.0
+miniswe/deepseek-v4.1-flash-1017,resolved,127,1024.0,2136.0,32,39.9,55.2,66.3
+miniswe/deepseek-v4.1-flash-1017,unresolved,203,4583.8,7410.5,66,74.4,117.7,129.6
+miniswe/gpt-5.6-sol,resolved,114,365.9,453.6,15.0,15.9,36.7,38.7
+miniswe/gpt-5.6-sol,unresolved,216,569.0,696.7,17.0,18.6,48.7,51.3
+miniswe/mimo-v2.6-pro,resolved,130,4367.3,6637.5,74.0,78.9,112.4,119.3
+miniswe/mimo-v2.6-pro,unresolved,200,11830.5,14345.5,120.0,124.7,176.4,190.7
+openhands/claude-opus-4-8,resolved,96,1782.5,2086.8,34.0,37.4,62.8,66.0
+openhands/claude-opus-4-8,unresolved,234,3540.1,3422.7,60.5,54.5,95.2,101.3
+openhands/deepseek-v4.1-flash-1017,resolved,117,3993.5,4453.2,73,73.8,85.1,92.1
+openhands/deepseek-v4.1-flash-1017,unresolved,213,8385.3,7361.7,100,101.4,146.4,144.6
+openhands/gpt-5.6-sol,resolved,103,1713.2,2172.3,46,49.8,64.8,69.6
+openhands/gpt-5.6-sol,unresolved,227,3095.7,3713.9,65,71.7,105.4,110.4
+openhands/mimo-v2.6-pro,resolved,67,4555.5,5051.0,83,82.7,120.9,122.2
+openhands/mimo-v2.6-pro,unresolved,263,9470.1,8154.5,121,117.2,177.7,189.8

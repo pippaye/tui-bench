@@ -1,0 +1,9 @@
+config,scaffold,model,resolved_turn1,resolved_turn2,resolved_turn3,resolved_rate_mean,resolved_rate_std,resolved_rate_ci95_low,resolved_rate_ci95_high,pass_at_3,pass_hat_3,attempts,verified_rate,limit_hit_rate,resolved_within_50pct_call_limit,resolved_within_90pct_call_limit,avg_steps,avg_model_calls,avg_input_tokens_k,avg_input_tokens_per_call_k,avg_cache_hit_rate,avg_output_tokens_k,avg_cost_usd,avg_cost_usd_peak,avg_max_context_tokens_k
+miniswe/claude-opus-4-8,mini-SWE-agent,claude-opus-4-8,37,35,36,0.3273,0.0091,0.2515,0.4061,0.4,0.2182,330,1.0,0.1758,1.0,1.0,45.0,45.0,1900.7,33.09,0.9334,12.2,1.857,1.857,69.4
+miniswe/deepseek-v4.1-flash-1017,mini-SWE-agent,deepseek-v4.1-flash-1017,45,39,43,0.3848,0.0278,0.303,0.4697,0.4727,0.2909,330,1.0,0.0061,0.9764,1.0,61.1,61.1,5350.4,59.33,0.9665,30.2,0.046,0.091,105.2
+miniswe/gpt-5.6-sol,mini-SWE-agent,gpt-5.6-sol,38,34,42,0.3455,0.0364,0.2636,0.4333,0.3909,0.3,330,1.0,0.0,1.0,1.0,17.6,17.6,604.6,30.96,0.8873,8.1,0.855,0.855,46.9
+miniswe/mimo-v2.6-pro,mini-SWE-agent,mimo-v2.6-pro,43,44,43,0.3939,0.0052,0.3121,0.4788,0.4818,0.3182,330,1.0,0.0515,0.8692,0.9846,106.6,106.6,11212.1,82.7,0.9639,96.9,0.236,0.236,162.6
+openhands/claude-opus-4-8,OpenHands,claude-opus-4-8,31,37,28,0.2909,0.0417,0.2152,0.3697,0.3636,0.2,330,0.7939,0.3091,0.7812,0.9688,49.5,45.9,3028.0,56.85,0.8834,6.1,2.435,2.435,91.3
+openhands/deepseek-v4.1-flash-1017,OpenHands,deepseek-v4.1-flash-1017,39,38,40,0.3545,0.0091,0.2758,0.4364,0.4455,0.2455,330,0.6364,0.4758,0.3504,0.8205,91.6,76.2,6295.9,71.32,0.9104,34.6,0.058,0.115,126.0
+openhands/gpt-5.6-sol,OpenHands,gpt-5.6-sol,34,33,36,0.3121,0.0139,0.2303,0.3939,0.3636,0.2364,330,0.9394,0.0788,0.835,1.0,64.8,41.1,3214.6,72.19,0.9596,18.1,2.801,2.801,99.3
+openhands/mimo-v2.6-pro,OpenHands,mimo-v2.6-pro,22,23,22,0.203,0.0052,0.1394,0.2697,0.2909,0.1182,330,0.5697,0.6091,0.209,0.9104,110.2,75.5,7434.4,87.1,0.8775,89.9,0.212,0.212,175.2

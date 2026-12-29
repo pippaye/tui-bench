@@ -1,0 +1,16 @@
+diff --git a/integration-tests/vitest.config.ts b/integration-tests/vitest.config.ts
+index 59a16c40d..cbd649d47 100644
+--- a/integration-tests/vitest.config.ts
++++ b/integration-tests/vitest.config.ts
+@@ -10,7 +10,10 @@ export default defineConfig({
+   test: {
+     testTimeout: 300000, // 5 minutes
+     globalSetup: './globalSetup.ts',
+-    reporters: ['default'],
++    reporters: ['default', 'junit'],
++    outputFile: {
++      junit: 'junit.xml',
++    },
+     include: ['**/*.test.ts'],
+     retry: 2,
+     fileParallelism: true,

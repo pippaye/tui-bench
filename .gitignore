@@ -1,0 +1,23 @@
+# Decompressed datasets (regenerate with: python3 quickstart.py)
+/data/datasets.jsonl
+/data/extension.jsonl
+
+# Large external archives (download with: python3 quickstart.py --images / --experiments)
+/data/images.tar.zst
+/data/experiments.tar.zst
+/data/*.part
+
+# Unpacked harnesses & local run outputs
+/harnesses/mini-swe-agent/
+/harnesses/openhands/
+/workspace/
+
+# Editor / OS / Python caches
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+*.py[cod]
+*.bak
+*~

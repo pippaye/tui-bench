@@ -1,0 +1,28 @@
+TUIBench — Attribution and Third-Party Notices
+===============================================
+
+Original TUIBench code, scripts, and harness adaptations are licensed under
+the MIT License (LICENSE-CODE). Original benchmark metadata, annotations,
+and documentation are licensed under the TUIBench Dataset License (LICENSE).
+
+1. Upstream Open-Source TUI Repositories
+   Issue descriptions, commits, patches, and test suites referenced by
+   TUIBench instances originate from the following 11 repositories and
+   retain their respective upstream licenses:
+   - anomalyco/opencode
+   - asheshgoplani/agent-deck
+   - darrenburns/posting
+   - dlvhdr/gh-dash
+   - esengine/DeepSeek-Reasonix
+   - google-gemini/gemini-cli
+   - idursun/jjui
+   - jesseduffield/lazygit
+   - neovim/neovim
+   - openai/codex
+   - zellij-org/zellij
+
+2. Adapted Evaluation Scaffolds
+   The archived harnesses under harnesses/ are adapted from:
+   - mini-SWE-agent (https://github.com/SWE-agent/mini-swe-agent)
+   - OpenHands benchmarks (https://github.com/OpenHands/benchmarks)
+   Each retains its upstream license terms.

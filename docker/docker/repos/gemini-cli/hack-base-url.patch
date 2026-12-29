@@ -1,0 +1,89 @@
+diff --git a/packages/core/src/core/contentGenerator.test.ts b/packages/core/src/core/contentGenerator.test.ts
+index ac5cb2f13..3fc07e30a 100644
+--- a/packages/core/src/core/contentGenerator.test.ts
++++ b/packages/core/src/core/contentGenerator.test.ts
+@@ -149,6 +149,34 @@ describe('createContentGenerator', () => {
+       ),
+     );
+   });
++
++  it('should pass Gemini API base URL to GoogleGenAI when configured', async () => {
++    const mockConfig = {
++      getUsageStatisticsEnabled: () => false,
++    } as unknown as Config;
++    const mockGenerator = {
++      models: {},
++    } as unknown as GoogleGenAI;
++    vi.mocked(GoogleGenAI).mockImplementation(() => mockGenerator as never);
++    await createContentGenerator(
++      {
++        apiKey: 'test-api-key',
++        apiBaseUrl: 'http://localhost:8080',
++        authType: AuthType.USE_GEMINI,
++      },
++      mockConfig,
++    );
++    expect(GoogleGenAI).toHaveBeenCalledWith({
++      apiKey: 'test-api-key',
++      vertexai: undefined,
++      httpOptions: {
++        headers: {
++          'User-Agent': expect.any(String),
++        },
++        baseUrl: 'http://localhost:8080',
++      },
++    });
++  });
+ });
+
+ describe('createContentGeneratorConfig', () => {
+@@ -179,6 +207,16 @@ describe('createContentGeneratorConfig', () => {
+     expect(config.vertexai).toBe(false);
+   });
+
++  it('should configure Gemini API base URL from GOOGLE_GEMINI_BASE_URL when set', async () => {
++    vi.stubEnv('GEMINI_API_KEY', 'env-gemini-key');
++    vi.stubEnv('GOOGLE_GEMINI_BASE_URL', 'http://localhost:8080');
++    const config = await createContentGeneratorConfig(
++      mockConfig,
++      AuthType.USE_GEMINI,
++    );
++    expect(config.apiBaseUrl).toBe('http://localhost:8080');
++  });
++
+   it('should not configure for Gemini if GEMINI_API_KEY is empty', async () => {
+     vi.stubEnv('GEMINI_API_KEY', '');
+     const config = await createContentGeneratorConfig(
+diff --git a/packages/core/src/core/contentGenerator.ts b/packages/core/src/core/contentGenerator.ts
+index 6fac941e0..5aea4c7f5 100644
+--- a/packages/core/src/core/contentGenerator.ts
++++ b/packages/core/src/core/contentGenerator.ts
+@@ -53,6 +53,7 @@ export enum AuthType {
+
+ export type ContentGeneratorConfig = {
+   apiKey?: string;
++  apiBaseUrl?: string;
+   vertexai?: boolean;
+   authType?: AuthType;
+   proxy?: string;
+@@ -86,6 +87,8 @@ export async function createContentGeneratorConfig(
+
+   if (authType === AuthType.USE_GEMINI && geminiApiKey) {
+     contentGeneratorConfig.apiKey = geminiApiKey;
++    contentGeneratorConfig.apiBaseUrl =
++      process.env['GOOGLE_GEMINI_BASE_URL'] || undefined;
+     contentGeneratorConfig.vertexai = false;
+
+     return contentGeneratorConfig;
+@@ -147,7 +150,10 @@ export async function createContentGenerator(
+           'x-gemini-api-privileged-user-id': `${installationId}`,
+         };
+       }
+-      const httpOptions = { headers };
++      const httpOptions =
++        config.authType === AuthType.USE_GEMINI && config.apiBaseUrl
++          ? { headers, baseUrl: config.apiBaseUrl }
++          : { headers };
+
+       const googleGenAI = new GoogleGenAI({
+         apiKey: config.apiKey === '' ? undefined : config.apiKey,

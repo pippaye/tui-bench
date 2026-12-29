@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+message: "If you use TUIBench in your research, please cite the paper below."
+title: "TUIBench: A Reproducible Benchmark for Textual User Interface Issue Resolution"
+type: dataset
+authors:
+  - family-names: Ye
+    given-names: Fulun
+    affiliation: "Zhejiang University"
+    email: ashenye@zju.edu.cn
+  - family-names: Yu
+    given-names: Jiongchi
+    affiliation: "Nanyang Technological University"
+    email: jiongchiyu@acm.org
+  - family-names: Huang
+    given-names: Kai
+    affiliation: "Technical University of Munich"
+    email: kai-kevin.huang@tum.de
+  - family-names: Peng
+    given-names: Xiao
+    affiliation: "Zhejiang University"
+    email: pengx@zju.edu.cn
+  - family-names: Wang
+    given-names: Haoran
+    affiliation: "Northwestern Polytechnical University"
+    email: haoran_wang_@mail.nwpu.edu.cn
+  - family-names: Li
+    given-names: Zhaoxuan
+    affiliation: "Institute of Information Engineering, Chinese Academy of Sciences"
+    email: lizhaoxuan@iie.ac.cn
+  - family-names: Liu
+    given-names: Zhipeng
+    affiliation: "Zhejiang University"
+    email: zhipengliu@zju.edu.cn
+  - family-names: Zhao
+    given-names: Ziming
+    affiliation: "Zhejiang University"
+    email: zhaoziming@zju.edu.cn
+preferred-citation:
+  type: conference-paper
+  title: "TUIBench: A Reproducible Benchmark for Textual User Interface Issue Resolution"
+  authors:
+    - family-names: Ye
+      given-names: Fulun
+    - family-names: Yu
+      given-names: Jiongchi
+    - family-names: Huang
+      given-names: Kai
+    - family-names: Peng
+      given-names: Xiao
+    - family-names: Wang
+      given-names: Haoran
+    - family-names: Li
+      given-names: Zhaoxuan
+    - family-names: Liu
+      given-names: Zhipeng
+    - family-names: Zhao
+      given-names: Ziming
+  collection-title: "Proceedings of the 49th IEEE/ACM International Conference on Software Engineering (ICSE)"
+  year: 2027

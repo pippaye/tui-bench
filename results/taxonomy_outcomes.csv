@@ -1,0 +1,34 @@
+dimension,level,category,instances,attempts,repositories,resolved_rate,instances_without_reasonix_neovim,resolved_rate_without_reasonix_neovim,resolved_rate_repository_macro,miniswe/claude-opus-4-8,miniswe/deepseek-v4.1-flash-1017,miniswe/gpt-5.6-sol,miniswe/mimo-v2.6-pro,openhands/claude-opus-4-8,openhands/deepseek-v4.1-flash-1017,openhands/gpt-5.6-sol,openhands/mimo-v2.6-pro
+symptom,top,Interaction Failures,27,648,7,0.4336,15,0.4,0.4682,0.4444,0.4321,0.5062,0.5432,0.3951,0.4198,0.4074,0.321
+symptom,top,Process Failures,24,576,7,0.3142,13,0.4551,0.3241,0.2639,0.4583,0.3056,0.3472,0.2639,0.375,0.3056,0.1944
+symptom,top,Rendering Failures,42,1008,9,0.3165,15,0.2167,0.2018,0.3571,0.3571,0.3333,0.4048,0.2937,0.3254,0.3175,0.1429
+symptom,top,State Display Failures,17,408,4,0.1985,5,0.3667,0.3307,0.1569,0.2745,0.1765,0.1961,0.1569,0.2941,0.1569,0.1765
+symptom,leaf,Cursor Misplacement,3,72,3,0.5278,1,0.7083,0.5278,0.6667,0.5556,0.3333,0.6667,0.5556,0.6667,0.4444,0.3333
+symptom,leaf,Duplicate Content,5,120,2,0.45,0,0.0,0.4792,0.4,0.4,0.4,0.7333,0.6,0.4667,0.5333,0.0667
+symptom,leaf,Highlighting Error,4,96,3,0.4583,1,0.5417,0.5417,0.5833,0.5,0.6667,0.5833,0.25,0.4167,0.5833,0.0833
+symptom,leaf,Incorrect Displayed Value,7,168,1,0.2202,0,0.0,0.2202,0.1429,0.381,0.1429,0.1905,0.1429,0.4286,0.1905,0.1429
+symptom,leaf,Input Failure,13,312,5,0.6827,9,0.6157,0.7042,0.641,0.7436,0.7179,0.7949,0.5385,0.7179,0.6667,0.641
+symptom,leaf,Interaction Flow Disruption,8,192,4,0.2604,4,0.1146,0.2135,0.3333,0.1667,0.375,0.4167,0.3333,0.2083,0.2083,0.0417
+symptom,leaf,Layout Error,13,312,6,0.2404,7,0.1488,0.1782,0.2821,0.2308,0.2821,0.2821,0.2308,0.2308,0.2051,0.1795
+symptom,leaf,Missing Content,7,168,4,0.3631,2,0.0,0.2118,0.4286,0.4286,0.381,0.4286,0.381,0.3333,0.381,0.1429
+symptom,leaf,Navigation Failure,6,144,4,0.125,2,0.0,0.0938,0.1667,0.1111,0.2222,0.1667,0.1667,0.0556,0.1111,0.0
+symptom,leaf,Outdated Display,10,240,4,0.1833,5,0.3667,0.2986,0.1667,0.2,0.2,0.2,0.1667,0.2,0.1333,0.2
+symptom,leaf,Performance Degradation,5,120,3,0.025,2,0.0208,0.0231,0.0,0.2,0.0,0.0,0.0,0.0,0.0,0.0
+symptom,leaf,Redraw Flicker,5,120,3,0.0417,1,0.0,0.0231,0.0,0.1333,0.0,0.0,0.0,0.2,0.0,0.0
+symptom,leaf,Screen Corruption,5,120,3,0.35,3,0.3194,0.3704,0.4,0.5333,0.4,0.4667,0.2,0.2667,0.3333,0.2
+symptom,leaf,Session Crash,15,360,6,0.4028,8,0.5833,0.4991,0.3333,0.5111,0.4,0.4889,0.3556,0.4667,0.4222,0.2444
+symptom,leaf,Text Encoding Failure,4,96,4,0.3438,3,0.4028,0.3438,0.3333,0.5833,0.3333,0.25,0.25,0.5,0.25,0.25
+root_cause,top,Interaction & State Faults,48,1152,8,0.3429,23,0.4366,0.45,0.3333,0.375,0.3264,0.4236,0.3056,0.3889,0.3194,0.2708
+root_cause,top,Protocol & Encoding Faults,14,336,4,0.4167,7,0.4405,0.5218,0.3571,0.4762,0.4286,0.5238,0.3333,0.4524,0.4286,0.3333
+root_cause,top,Rendering & Layout Faults,43,1032,11,0.2897,15,0.1806,0.1768,0.3178,0.3876,0.3333,0.3411,0.2481,0.3101,0.2791,0.1008
+root_cause,top,Terminal & Session Faults,5,120,2,0.2333,3,0.3889,0.1944,0.2667,0.2,0.4,0.2,0.4,0.1333,0.2,0.0667
+root_cause,leaf,Escape Sequence Handling Fault,7,168,2,0.2798,3,0.3194,0.2847,0.2857,0.3333,0.2857,0.4286,0.2381,0.2381,0.2857,0.1429
+root_cause,leaf,Event Action Fault,15,360,7,0.4722,11,0.4735,0.4921,0.4889,0.4667,0.4889,0.6,0.4444,0.4444,0.4667,0.3778
+root_cause,leaf,Keyboard Sequence Parsing Fault,2,48,1,0.4375,0,0.0,0.4375,0.0,0.6667,0.5,0.3333,0.3333,1.0,0.3333,0.3333
+root_cause,leaf,Layout Projection Fault,19,456,8,0.3794,7,0.2679,0.2584,0.4561,0.4386,0.4561,0.4737,0.3509,0.386,0.3509,0.1228
+root_cause,leaf,Presentation Contract Fault,9,216,5,0.3519,3,0.2639,0.2979,0.3704,0.5185,0.4444,0.3704,0.2222,0.3704,0.3704,0.1481
+root_cause,leaf,Screen Synchronization Fault,15,360,6,0.1389,5,0.0083,0.0715,0.1111,0.2444,0.1111,0.1556,0.1333,0.1778,0.1333,0.0444
+root_cause,leaf,Session Runtime Fault,2,48,1,0.5833,2,0.5833,0.5833,0.6667,0.5,1.0,0.5,1.0,0.3333,0.5,0.1667
+root_cause,leaf,State Management Fault,33,792,8,0.2841,12,0.4028,0.4175,0.2626,0.3333,0.2525,0.3434,0.2424,0.3636,0.2525,0.2222
+root_cause,leaf,Terminal Adaptation Fault,3,72,2,0.0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+root_cause,leaf,Unicode Text Handling Fault,5,120,3,0.6,4,0.5312,0.75,0.6,0.6,0.6,0.7333,0.4667,0.5333,0.6667,0.6
