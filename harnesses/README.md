@@ -7,39 +7,22 @@ TUIBench ships two network-isolated evaluation harnesses adapted from upstream S
 
 Both apply a **$5 per-task cost limit** and block outbound internet access during agent execution.
 
-## Unpack
+## Recommended: use `run.py`
+
+From the repository root, `run.py` automatically unpacks the harness, configures your API key from environment variables, injects the GHCR image tags (`ghcr.io/pippaye/tui-bench:<instance_id>`), runs inference, and calls `evaluate.py`:
 
 ```bash
-tar --zstd -xf mini-swe-agent.tar.zst
-tar --zstd -xf openhands.tar.zst
+export OPENAI_API_KEY=sk-...
+python3 run.py --harness miniswe   --model openai/gpt-4o --limit 1
+python3 run.py --harness openhands --model openai/gpt-4o --limit 1
 ```
 
-## Run mini-SWE-agent
-
-Configure your model API keys/endpoints in environment variables, then run:
+## Manual usage
 
 ```bash
-cd mini-swe-agent
-DATASET=../../data/datasets.jsonl \
-MODEL=gpt-5.6-sol \
-WORKER=1 \
-OUTPUT=./runs/gpt-5.6-sol \
-bash run.sh
+tar --zstd -xf mini-swe-agent.tar.zst -C mini-swe-agent --strip-components=1
+tar --zstd -xf openhands.tar.zst      -C openhands      --strip-components=1
 ```
 
-## Run OpenHands
-
-```bash
-cd openhands
-uv run multi-swebench-infer path/to/llm_config.json \
-  --dataset ../../data/datasets.jsonl \
-  --split train \
-  --workspace docker \
-  --container-runtime docker \
-  --base-image-prefix localhost/swe-tui-bench \
-  --output-dir ./eval_outputs/tuibench \
-  --num-workers 1 \
-  --max-iterations 100
-```
-
-Once inference finishes, score the generated predictions with `python3 ../evaluate.py <predictions.jsonl>`.
+- **mini-SWE-agent**: `cd mini-swe-agent && uv run mini-extra swe-tui-bench -d <dataset.jsonl> -c swe_tui_bench -c configs/agent.yaml -c <model.yaml> -w 1 -o ./runs/out`
+- **OpenHands**: `cd openhands && uv run multiswebench-infer <llm_config.json> --dataset <dataset.jsonl> --split train --workspace docker --container-runtime docker --base-image-template 'ghcr.io/pippaye/tui-bench:{instance_id_lower}' --output-dir ./eval_outputs --num-workers 1 --max-iterations 100`

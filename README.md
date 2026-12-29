@@ -19,11 +19,30 @@ Jump to [quick start](#quick-start), [evaluate your agent](#evaluate-your-agent)
 
 ## Quick start
 
-Decompressing and loading the dataset requires only **Python 3** and **`zstd`** (no Docker or API keys):
+Plug in an API key and run **either** `mini-SWE-agent` or `OpenHands` end-to-end (automatically unpacks the harness, pulls `ghcr.io/pippaye/tui-bench:<instance_id>` images on demand, runs inference, and verifies patches):
 
 ```bash
 git clone https://github.com/pippaye/tui-bench.git
 cd tui-bench
+
+export OPENAI_API_KEY=sk-...
+python3 run.py --harness miniswe   --model openai/gpt-4o --limit 1
+python3 run.py --harness openhands --model openai/gpt-4o --limit 1
+```
+
+For custom OpenAI-compatible endpoints (e.g., DeepSeek, vLLM, LiteLLM proxy):
+
+```bash
+export LLM_API_KEY=sk-...
+python3 run.py --harness miniswe --model deepseek/deepseek-chat \
+  --api-base https://api.deepseek.com/v1 --api-key-env LLM_API_KEY --limit 5
+```
+
+*(Requires **Python 3**, **`zstd`**, **`uv`**, **`rich`**, and **Docker or Podman**. Add `--dry-run` to preview the resolved config and command without launching containers.)*
+
+### Load the dataset in Python (no Docker or API key required)
+
+```bash
 python3 quickstart.py
 ```
 
@@ -238,6 +257,7 @@ On the 80 held-out issues, two independent coders achieved Cohen's κ = 0.890 (s
 
 ```text
 .
+├── run.py              # One-command runner for mini-SWE-agent & OpenHands + auto-eval
 ├── quickstart.py       # Decompress datasets & optionally download verified archives
 ├── evaluate.py         # Validate predictions (--dry-run), score patches, or replay --oracle
 ├── verify_dataset.py   # Containerized F2P/P2P verifier used by evaluate.py

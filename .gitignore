@@ -10,6 +10,7 @@
 # Unpacked harnesses & local run outputs
 /harnesses/mini-swe-agent/
 /harnesses/openhands/
+/runs/
 /workspace/
 
 # Editor / OS / Python caches
