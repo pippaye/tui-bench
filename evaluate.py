@@ -63,7 +63,12 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="Validate prediction file format only (no Docker).")
     parser.add_argument("-w", "--workers", type=int, default=1, help="Parallel container workers.")
     parser.add_argument("-n", "--runs", type=int, default=1, help="Runs per instance (for --oracle).")
-    parser.add_argument("--image-prefix", default=None, help="Container image prefix (e.g. localhost/swe-tui-bench).")
+    parser.add_argument("--image-prefix", default=None, help="Container image prefix (overrides default GHCR template).")
+    parser.add_argument(
+        "--image-template",
+        default="ghcr.io/pippaye/tui-bench:{instance_id_lower}",
+        help="Image template passed to verify_dataset.py (default: %(default)s).",
+    )
     parser.add_argument("--output-dir", default=None, help="Directory for verification outputs.")
     parser.add_argument("--keep-going", action="store_true", help="Continue on per-instance runtime errors.")
     args = parser.parse_args()
@@ -75,6 +80,8 @@ def main() -> int:
         cmd = [sys.executable, str(VERIFY_SCRIPT), str(dataset_path), "-n", str(args.runs), "-w", str(args.workers)]
         if args.image_prefix:
             cmd += ["--image-prefix", args.image_prefix]
+        elif args.image_template:
+            cmd += ["--image-template", args.image_template]
         if args.output_dir:
             cmd += ["--output-dir", args.output_dir]
         if args.keep_going:
@@ -130,6 +137,8 @@ def main() -> int:
         cmd = [sys.executable, str(VERIFY_SCRIPT), str(tmp_dataset), "-n", "1", "-w", str(args.workers)]
         if args.image_prefix:
             cmd += ["--image-prefix", args.image_prefix]
+        elif args.image_template:
+            cmd += ["--image-template", args.image_template]
         if args.output_dir:
             cmd += ["--output-dir", args.output_dir]
         if args.keep_going:

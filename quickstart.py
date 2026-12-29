@@ -7,7 +7,6 @@ requires ``zstd`` on PATH to decompress ``data/datasets.jsonl.zst``.
 Examples:
     python3 quickstart.py                # decompress main dataset and print summary
     python3 quickstart.py --extension    # also decompress the 193-instance extension set
-    python3 quickstart.py --images       # download & verify prebuilt images (9.27 GB)
     python3 quickstart.py --experiments  # download & verify raw trajectories (2.10 GB)
     python3 quickstart.py --check        # verify SHA-256 of any downloaded archives
 """
@@ -27,12 +26,6 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 
 ARCHIVES = {
-    "images": {
-        "path": DATA / "images.tar.zst",
-        "sha256": DATA / "images.tar.zst.sha256",
-        "url": "https://pub-85105a074bbe42a1a7391dc65f34f814.r2.dev/images.tar.zst",
-        "label": "prebuilt container images (9.27 GB)",
-    },
     "experiments": {
         "path": DATA / "experiments.tar.zst",
         "sha256": DATA / "experiments.tar.zst.sha256",
@@ -131,7 +124,6 @@ def download_archive(name: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Prepare TUIBench dataset and optional large archives.")
     parser.add_argument("--extension", action="store_true", help="Also decompress extension.jsonl.zst (193 instances).")
-    parser.add_argument("--images", action="store_true", help="Download and verify prebuilt container images.")
     parser.add_argument("--experiments", action="store_true", help="Download and verify raw trajectories archive.")
     parser.add_argument("--check", action="store_true", help="Verify SHA-256 of any downloaded external archives.")
     args = parser.parse_args()
@@ -151,8 +143,6 @@ def main() -> None:
             f"({se['f2p_tests']} F2P, {se['p2p_tests']:,} P2P tests)."
         )
 
-    if args.images:
-        download_archive("images")
     if args.experiments:
         download_archive("experiments")
     if args.check:
@@ -165,11 +155,11 @@ def main() -> None:
         if not ok:
             sys.exit(1)
 
-    if not (args.images or args.experiments or args.check):
+    if not (args.experiments or args.check):
         print()
         print("Next steps:")
         print("  - Validate predictions:  python3 evaluate.py preds.jsonl --dry-run")
-        print("  - Load prebuilt images:  python3 quickstart.py --images && zstd -dc data/images.tar.zst | docker load")
+        print("  - Evaluate on GHCR:      python3 evaluate.py preds.jsonl -w 1")
         print("  - Replay oracle tests:   python3 evaluate.py --oracle -n 1 -w 1")
 
 

@@ -42,4 +42,4 @@
 - **Code/scripts:** MIT License (`LICENSE-CODE`).
 - **Dataset metadata & annotations:** TUIBench Dataset License (`LICENSE`).
 - **Third-party patches/tests/issues:** Governed by upstream repository licenses (`NOTICE`).
-- **External archives:** `images.tar.zst` (9.27 GB) and `experiments.tar.zst` (2.10 GB), verified by SHA-256 checksums in `data/`.
+- **Images & archives:** 110 prebuilt instance images on GHCR (`ghcr.io/pippaye/tui-bench:<instance_id>`); raw trajectories `experiments.tar.zst` (2.10 GB) with SHA-256 checksum in `data/`.

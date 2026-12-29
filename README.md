@@ -21,8 +21,8 @@ Jump to [quick start](#quick-start), [evaluate your agent](#evaluate-your-agent)
 Decompressing and loading the dataset requires only **Python 3** and **`zstd`** (no Docker or API keys):
 
 ```bash
-git clone https://github.com/OWNER/TUIBench.git
-cd TUIBench
+git clone https://github.com/pippaye/tui-bench.git
+cd tui-bench
 python3 quickstart.py
 ```
 
@@ -48,27 +48,27 @@ python3 evaluate.py predictions.jsonl --dry-run
 
 ### 2. Run container verification (Docker or Podman)
 
-Download and load the prebuilt container images (9.27 GB, SHA-256 verified, resumable):
+Prebuilt instance images are hosted on **GHCR** under a single package with one tag per instance (`ghcr.io/pippaye/tui-bench:<instance_id>`), so images are pulled on demand rather than as a monolithic tarball:
 
 ```bash
-python3 quickstart.py --images
-zstd -dc data/images.tar.zst | docker load   # or: podman load
-
-# Score your agent's patches
-python3 evaluate.py predictions.jsonl -w 1 --image-prefix localhost/swe-tui-bench
+# Score your agent's patches (pulls images from GHCR automatically)
+python3 evaluate.py predictions.jsonl -w 1
 
 # Or verify ground-truth golden patches
+python3 evaluate.py --oracle -n 1 -w 1
+
+# Use locally built/loaded images instead
 python3 evaluate.py --oracle -n 1 -w 1 --image-prefix localhost/swe-tui-bench
 ```
 
-*(Running full verification requires the `rich` Python package and a container runtime. See [`harnesses/README.md`](harnesses/README.md) to run the adapted `mini-SWE-agent` and `OpenHands` scaffolds, and [`docker/README.md`](docker/README.md) to inspect or rebuild images.)*
+*(Running full verification requires the `rich` Python package and Docker/Podman. See [`harnesses/README.md`](harnesses/README.md) to run the adapted `mini-SWE-agent` and `OpenHands` scaffolds, and [`docker/README.md`](docker/README.md) to inspect or rebuild images.)*
 
-### External archives
+### Container images & external archives
 
-| Archive | Command | Size | Checksum |
-| --- | --- | ---: | --- |
-| Prebuilt container images (`images.tar.zst`) | `python3 quickstart.py --images` | 9.27 GB | [`data/images.tar.zst.sha256`](data/images.tar.zst.sha256) |
-| Raw trajectories & logs (`experiments.tar.zst`) | `python3 quickstart.py --experiments` | 2.10 GB | [`data/experiments.tar.zst.sha256`](data/experiments.tar.zst.sha256) |
+| Resource | Location / Command | Notes |
+| --- | --- | --- |
+| Prebuilt container images (110 tags) | `ghcr.io/pippaye/tui-bench:<instance_id>` | Pulled on demand via Docker/Podman |
+| Raw trajectories & logs (`experiments.tar.zst`) | `python3 quickstart.py --experiments` | 2.10 GB, [`data/experiments.tar.zst.sha256`](data/experiments.tar.zst.sha256) |
 
 ## Leaderboard
 

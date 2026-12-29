@@ -34,7 +34,7 @@ bash scripts/build_repository_images.sh
 bash scripts/build_instance_images.sh
 ```
 
-Prebuilt images: run `python3 ../quickstart.py --images` from the repository root (checksum in `../data/images.tar.zst.sha256`).
+Prebuilt instance images are published on GHCR as `ghcr.io/pippaye/tui-bench:<instance_id>` (pulled automatically by `evaluate.py`).
 
 Packaging reads its inputs from `ISSUE_SPECS` and `PR_DETAILS` and writes to `artifacts/` in this directory:
 
